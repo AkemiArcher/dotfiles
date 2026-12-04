@@ -19,7 +19,8 @@ require("configs.apps.lumineCapture")
 require("configs.cursor")
 
 -- Managed by the Noctalia cursor plugin - edits here are overwritten.
-dofile("/home/akemi/.config/hypr/cursor.lua")
+
+dofile(os.getenv("HOME") .. "/.config/hypr/cursor.lua")
 
 -- For Noctalia Color templates
 require("noctalia").apply_theme()
