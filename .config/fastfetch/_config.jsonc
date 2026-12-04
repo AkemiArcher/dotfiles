@@ -1,0 +1,233 @@
+{
+  "logo": {
+    "type": "auto",
+    "source": " ~/.config/fastfetch/rin.jpeg",
+    "width": 30,
+    "height": 15,
+    "padding": {
+      "top": 5,
+      "left": 2
+    }
+  },
+  "modules": [
+    {
+      "type": "os",
+      "key": " OS",
+      "keyColor": "magenta"
+    },
+    {
+      "type": "title",
+      "key": "│ ├ USER/HOST",
+      "format": "{user-name}@{host-name}",
+      "keyColor": "magenta"
+    },
+    {
+      "type": "kernel",
+      "key": "│ ├ KERNEL",
+      "keyColor": "magenta"
+    },
+    {
+      "type": "packages",
+      "key": "│ ├󰮯 PACKAGES",
+      "keyColor": "magenta"
+    },
+    {
+      "type": "terminal",
+      "key": "│ ├ TERMINAL",
+      "keyColor": "magenta"
+    },
+    {
+      "type": "terminalfont",
+      "key": "│ ├󰛖 TERMINAL FONT",
+      "keyColor": "magenta"
+    },
+    {
+      "type": "shell",
+      "key": "└ └ SHELL",
+      "keyColor": "magenta"
+    },
+    "break",
+    {
+      "type": "de",
+      "key": " DE",
+      "keyColor": "blue"
+    },
+    {
+      "type": "lm",
+      "key": "│ ├ DISPLAY MANAGER",
+      "keyColor": "blue"
+    },
+    {
+      "type": "wm",
+      "key": "│ ├ WINDOW MANAGER",
+      "keyColor": "blue"
+    },
+    {
+      "type": "theme",
+      "key": "│ ├ THEME",
+      "keyColor": "blue"
+    },
+    {
+      "type": "icons",
+      "key": "│ ├󰉼 ICONS",
+      "keyColor": "blue"
+    },
+    {
+      "type": "font",
+      "key": "└ └󰛖 SYSTEM FONT",
+      "format": "{3}",
+      "keyColor": "blue"
+    },
+    "break",
+    {
+      "type": "custom",
+      "key": "  Specs",
+      "keyColor": "green"
+    },
+    {
+      "type": "cpu",
+      "key": "│ ├ CPU",
+      "showPeCoreCount": true,
+      "keyColor": "green"
+    },
+    {
+      "type": "gpu",
+      "key": "│ ├ GPU",
+      "keyColor": "green"
+    },
+    {
+      "type": "display",
+      "key": "│ ├󰍹 DISPLAY",
+      "keyColor": "green"
+    },
+    {
+      "type": "sound",
+      "key": "│ ├󰓃 SOUND",
+      "keyColor": "green"
+    },
+    {
+      "type": "command",
+      "key": "│ ├󰖠 WEBCAM",
+      "keyColor": "green",
+      "text": "fastfetch --camera-format '{1}' --pipe | paste -sd ', ' -",
+      "shell": "/bin/bash"
+    },
+    {
+      "type": "swap",
+      "key": "│ ├󰓡 SWAP",
+      "keyColor": "green",
+      "percent": {
+        "type": 3,
+        "green": 30,
+        "yellow": 70
+      },
+      "bar": {
+        "width": 20,
+        "charElapsed": "■",
+        "charTotal": "-",
+        "borderLeft": "[",
+        "borderRight": "]"
+      }
+    },
+    {
+      "type": "memory",
+      "key": "│ ├󰍛 MEMORY",
+      "keyColor": "green",
+      "percent": {
+        "type": 3,
+        "green": 30,
+        "yellow": 60
+      },
+      "bar": {
+        "width": 20,
+        "charElapsed": "■",
+        "charTotal": "-",
+        "borderLeft": "[",
+        "borderRight": "]"
+      }
+    },
+    {
+      "type": "battery",
+      "key": "│ ├ BATTERY",
+      "keyColor": "green",
+      "percent": {
+        "type": 3,
+        "red": 20,
+        "green": 50
+      },
+      "bar": {
+        "width": 20,
+        "charElapsed": "■",
+        "charTotal": "-",
+        "borderLeft": "[",
+        "borderRight": "]"
+      }
+    },
+    {
+      "type": "command",
+      "key": "│ ├󰄜 IPHONE",
+      "keyColor": "green",
+      "text": "name=$(idevicename 2>/dev/null); if [ -n \"$name\" ]; then batt=$(ideviceinfo -q com.apple.mobile.battery -k BatteryCurrentCapacity 2>/dev/null); if [ $batt -le 20 ]; then color='\\033[31m'; elif [ $batt -le 50 ]; then color='\\033[33m'; else color='\\033[32m'; fi; bar=''; for i in {1..20}; do if [ $i -le $((batt/5)) ]; then bar+=\"${color}■\\033[0m\"; else bar+='-'; fi; done; echo -e \"$name, Battery:[$bar] ($batt%)\"; fi",
+      "shell": "/bin/bash"
+    },
+    {
+      "type": "command",
+      "key": "└ └ IPHONE DISK",
+      "keyColor": "green",
+      "text": "total=$(ideviceinfo -q com.apple.disk_usage -k TotalDataCapacity 2>/dev/null); if [ -n \"$total\" ]; then avail=$(ideviceinfo -q com.apple.disk_usage -k TotalDataAvailable); used=$((total-avail)); pct=$((used*100/total)); if [ $pct -le 30 ]; then color='\\033[32m'; elif [ $pct -le 70 ]; then color='\\033[33m'; else color='\\033[31m'; fi; used_gb=$((used/1024/1024/1024)); total_gb=$((total/1024/1024/1024)); bar=''; for i in {1..20}; do if [ $i -le $((pct/5)) ]; then bar+=\"${color}■\\033[0m\"; else bar+='-'; fi; done; echo -e \"[$bar] $used_gb GiB / $total_gb GiB ($pct%)\"; fi",
+      "shell": "/bin/bash"
+    },
+    "break",
+    {
+      "type": "custom",
+      "key": " Drives",
+      "keyColor": "yellow"
+    },
+    {
+      "type": "disk",
+      "key": "└ └ SSD Drive",
+      "keyColor": "yellow",
+      "percent": {
+        "type": 3,
+        "green": 30,
+        "yellow": 70
+      },
+      "bar": {
+        "width": 20,
+        "charElapsed": "■",
+        "charTotal": "-",
+        "borderLeft": "[",
+        "borderRight": "]"
+      }
+    },
+    "break",
+    {
+      "condition": {
+        "!system": "macOS"
+      },
+      "type": "disk",
+      "key": "│{#cyan} ├ OS Age",
+      "folders": "/",
+      "format": "{create-time:10} [{days} days]",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "uptime",
+      "key": "│ ├ Uptime",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "wifi",
+      "key": "│ ├󰤨 WiFi (wlan0)",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "localip",
+      "showMtu": false,
+      "showSpeed": true,
+      "key": "└ └󰩟 Local IP-Ethernet (eth0)",
+      "keyColor": "cyan"
+    },
+    "break"
+  ]
+}
