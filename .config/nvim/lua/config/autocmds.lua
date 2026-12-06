@@ -1,4 +1,4 @@
---Auto CD command
+--Auto cd command
 vim.api.nvim_create_autocmd("VimEnter", {
   callback = function()
     local path = vim.fn.argv(0)
