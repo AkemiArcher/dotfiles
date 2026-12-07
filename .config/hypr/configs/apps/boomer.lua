@@ -1,1 +1,1 @@
-hl.bind("CTRL + PRINT", hl.dsp.exec_cmd("boomer"))
+hl.bind("CTRL + PRINT", hl.dsp.exec_cmd(BOOMER))
