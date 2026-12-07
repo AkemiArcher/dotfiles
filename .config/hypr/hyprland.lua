@@ -16,7 +16,9 @@ require("configs.layers")
 require("configs.inputs")
 require("configs.devices")
 require("configs.apps.lumineCapture")
+require("configs.apps.boomer")
 require("configs.cursor")
+require("configs.render")
 
 -- Managed by the Noctalia cursor plugin - edits here are overwritten.
 
