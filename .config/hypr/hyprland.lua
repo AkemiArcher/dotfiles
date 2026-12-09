@@ -19,7 +19,7 @@ require("configs.apps.lumineCapture")
 require("configs.apps.boomer")
 require("configs.cursor")
 require("configs.render")
-
+require("configs.hyprland-scroll-overview")
 -- Managed by the Noctalia cursor plugin - edits here are overwritten.
 
 dofile(os.getenv("HOME") .. "/.config/hypr/cursor.lua")

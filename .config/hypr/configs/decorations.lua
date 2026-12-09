@@ -2,7 +2,7 @@ hl.config({
 	general = {
 
 		gaps_in = 5,
-		gaps_out = 15,
+		gaps_out = 10,
 
 		border_size = 1,
 
@@ -15,13 +15,13 @@ hl.config({
 		resize_on_border = false,
 
 		-- Please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
-		allow_tearing = false,
+		allow_tearing = true,
 		-- layout = "master",
 	},
 
 	decoration = {
 		rounding = 5,
-		rounding_power = 2,
+		rounding_power = 1,
 
 		-- Change transparency of focused and unfocused windows
 		active_opacity = 1.0,
