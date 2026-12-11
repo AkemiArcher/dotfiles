@@ -2,21 +2,19 @@ hl.config({
 	general = {
 
 		gaps_in = 5,
-		gaps_out = 10,
+		gaps_out = 5,
 
 		border_size = 1,
 
 		col = {
-			active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-			inactive_border = "rgba(595959aa)",
+			active_border = "rgba(ffffff28)",
+			inactive_border = "rgba(59595922)",
 		},
 
-		-- Set to true to enable resizing windows by clicking and dragging on borders and gaps
 		resize_on_border = false,
 
-		-- Please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
 		allow_tearing = true,
-		-- layout = "master",
+		layout = "dwindle",
 	},
 
 	decoration = {
@@ -25,7 +23,7 @@ hl.config({
 
 		-- Change transparency of focused and unfocused windows
 		active_opacity = 1.0,
-		inactive_opacity = 0.95,
+		inactive_opacity = 1,
 
 		shadow = {
 			enabled = true,

@@ -93,3 +93,18 @@ local suppressMaximizeRule = hl.window_rule({
 	suppress_event = "maximize",
 })
 suppressMaximizeRule:set_enabled(true)
+
+hl.window_rule({
+	name = "no-border-fullscreen",
+	match = { fullscreen = true },
+	border_size = 0,
+})
+
+-- hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
+--
+-- hl.window_rule({
+-- 	name = "no-gaps-wtv1",
+-- 	match = { float = false, workspace = "w[tv1]" },
+-- 	border_size = 0,
+-- 	rounding = 0,
+-- })

@@ -24,5 +24,4 @@ require("configs.hyprland-scroll-overview")
 
 dofile(os.getenv("HOME") .. "/.config/hypr/cursor.lua")
 
--- For Noctalia Color templates
-require("noctalia").apply_theme()
+
