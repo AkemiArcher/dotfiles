@@ -100,6 +100,11 @@ hl.window_rule({
 	border_size = 0,
 })
 
+hl.window_rule({
+	match = { class = "io.github.Faugus.faugus-launcher" },
+	center = true,
+	float = true,
+})
 -- hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
 --
 -- hl.window_rule({
