@@ -13,12 +13,12 @@ end
 return {
   "saghen/blink.cmp",
   opts = {
-    enabled = disable_at_string,
     completion = {
       keyword = { range = "prefix" },
       list = { selection = { preselect = true, auto_insert = true } },
       accept = { auto_brackets = { enabled = true } },
       menu = {
+        auto_show = disable_at_string,
         draw = {
           padding = { 0, 1 }, -- padding only on right side
           components = {
