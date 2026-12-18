@@ -1,4 +1,4 @@
-function layout_bind(bind_table)
+function LAYOUT_BIND(bind_table)
 	return function()
 		local workspace = hl.get_active_special_workspace() or hl.get_active_workspace()
 

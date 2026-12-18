@@ -19,6 +19,6 @@ hl.config({
 })
 
 -- Toggle ScrollOverview with SUPER+g
-hl.bind("SUPER + g", function()
+hl.bind("SUPER + HOME", function()
 	hl.plugin.scrolloverview.overview("toggle all")
 end)

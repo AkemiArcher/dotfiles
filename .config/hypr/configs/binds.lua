@@ -2,9 +2,9 @@ require("configs.utils.layout_bind")
 require("configs.utils.toggle_layout")
 
 local mainMod = "SUPER"
-local noctCall = "noctalia msg "
+local noctalia_call = "noctalia msg "
 
--- Open Aplications
+-- Open Applications
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(TERMINAL), { description = "Open terminal" })
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(FILEMANAGER), { description = "Open file manager" })
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(BROWSER), { description = "Open browser" })
@@ -14,7 +14,7 @@ hl.bind(mainMod .. " + CTRL + S", hl.dsp.exec_cmd(STEAM), { description = "Open 
 hl.bind(mainMod .. " + CTRL + D", hl.dsp.exec_cmd(DISCORD), { description = "Open Discord" })
 
 -- Window Manipulation
-hl.bind(mainMod .. " + D", hl.dsp.window.fullscreen())
+hl.bind(mainMod .. " + D", hl.dsp.window.fullscreen({ layout_aware = false }))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = 1, layout_aware = false }))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("hyprctl kill"))
@@ -39,7 +39,7 @@ hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
 --Layouts Binds
 hl.bind(
 	mainMod .. " + SHIFT + Right",
-	layout_bind({
+	LAYOUT_BIND({
 		scrolling = hl.dsp.layout("swapcol r"),
 		dwindle = hl.dsp.window.move({ direction = "r" }),
 		master = hl.dsp.window.move({ direction = "r" }),
@@ -47,7 +47,7 @@ hl.bind(
 )
 hl.bind(
 	mainMod .. " + SHIFT + Left",
-	layout_bind({
+	LAYOUT_BIND({
 		scrolling = hl.dsp.layout("swapcol l"),
 		dwindle = hl.dsp.window.move({ direction = "l" }),
 		master = hl.dsp.window.move({ direction = "l" }),
@@ -55,14 +55,14 @@ hl.bind(
 )
 hl.bind(
 	mainMod .. " + SHIFT + Up",
-	layout_bind({
+	LAYOUT_BIND({
 		dwindle = hl.dsp.window.move({ direction = "u" }),
 		master = hl.dsp.window.move({ direction = "u" }),
 	})
 )
 hl.bind(
 	mainMod .. " + SHIFT + Down",
-	layout_bind({
+	LAYOUT_BIND({
 		dwindle = hl.dsp.window.move({ direction = "d" }),
 		master = hl.dsp.window.move({ direction = "d" }),
 	})
@@ -83,9 +83,9 @@ for i = 1, 10 do
 end
 
 -- Changing tiling mode
-hl.bind(mainMod .. " + F10", toggle_layout("scrolling"))
-hl.bind(mainMod .. " + F11", toggle_layout("dwindle"))
-hl.bind(mainMod .. " + F12", toggle_layout("master"))
+hl.bind(mainMod .. " + F10", TOGGLE_LAYOUT("scrolling"))
+hl.bind(mainMod .. " + F11", TOGGLE_LAYOUT("dwindle"))
+hl.bind(mainMod .. " + F12", TOGGLE_LAYOUT("master"))
 
 -- Example special workspace (scratchpad)
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
@@ -138,27 +138,27 @@ hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tru
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
 -- Noctalia Shell
-hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd(noctCall .. "window-switcher"))
-hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(noctCall .. "settings-toggle"))
-hl.bind(mainMod .. " + X", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center"))
+hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd(noctalia_call .. "window-switcher"))
+hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(noctalia_call .. "settings-toggle"))
+hl.bind(mainMod .. " + X", hl.dsp.exec_cmd(noctalia_call .. "panel-toggle control-center"))
 
-hl.bind(mainMod .. " + Alt_L", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher"))
-hl.bind(mainMod .. " + period", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher /kao"))
-hl.bind(mainMod .. " + SLASH", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher /shb ''"))
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(noctCall .. "session lock"))
-hl.bind(mainMod .. " + END", hl.dsp.exec_cmd(noctCall .. "panel-toggle session"))
+hl.bind(mainMod .. " + Alt_L", hl.dsp.exec_cmd(noctalia_call .. "panel-toggle launcher"))
+hl.bind(mainMod .. " + period", hl.dsp.exec_cmd(noctalia_call .. "panel-toggle launcher /kao"))
+hl.bind(mainMod .. " + SLASH", hl.dsp.exec_cmd(noctalia_call .. "panel-toggle launcher /shb ''"))
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(noctalia_call .. "session lock"))
+hl.bind(mainMod .. " + END", hl.dsp.exec_cmd(noctalia_call .. "panel-toggle session"))
 
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(noctCall .. "panel-toggle clipboard"))
-hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center notifications"))
-hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(noctCall .. "panel-toggle ashur-d/wallpaper-widget:hub"))
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(noctalia_call .. "panel-toggle clipboard"))
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(noctalia_call .. "panel-toggle control-center notifications"))
+hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(noctalia_call .. "panel-toggle ashur-d/wallpaper-widget:hub"))
 hl.bind(
 	mainMod .. " + CTRL + P",
-	hl.dsp.exec_cmd(noctCall .. "panel-toggle noctalia/mpvpaper:picker"),
+	hl.dsp.exec_cmd(noctalia_call .. "panel-toggle noctalia/mpvpaper:picker"),
 	{ description = "Open mpvpaper" }
 )
 
 hl.bind(
 	mainMod .. " + SHIFT + P",
-	hl.dsp.exec_cmd(noctCall .. "panel-toggle noctalia/wallhaven:browser"),
+	hl.dsp.exec_cmd(noctalia_call .. "panel-toggle noctalia/wallhaven:browser"),
 	{ description = "Open wallhaven" }
 )
