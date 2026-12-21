@@ -23,5 +23,3 @@ require("configs.cursor")
 require("configs.render")
 require("configs.hyprland_scroll_overview")
 require("configs.layouts.grid")
-
---some changes
