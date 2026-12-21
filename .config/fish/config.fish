@@ -32,15 +32,20 @@ alias toFish="cd ~/.config/fish/ && ls"
 alias restartPlasma="kquitapp6 plasmashell && kstart plasmashell"
 alias updateAllPackages="sudo dnf upgrade && flatpak update"
 alias i="sudo dnf install"
+alias rm="sudo dnf rm"
 #end system aliasses
 
 #flatpak aliasses
-alias code="flatpak run com.vscodium.codium"
 alias shadPS4="flatpak run net.shadps4.shadPS4 & disown"
 #end flatpak aliasses
 
-#app aliasses
+#app aliasess
+alias v="nvim"
+alias sv="sudo -E nvim"
+#end app aliasess
+
+#other aliasses
 alias connectToOpenWrt="ssh root@192.168.1.1"
 alias webstorm="/home/akemi/.local/share/JetBrains/Toolbox/apps/webstorm/bin/webstorm"
-#end app aliasses
+#end other aliasses
 # end aliases
