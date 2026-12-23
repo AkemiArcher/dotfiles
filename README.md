@@ -13,7 +13,7 @@ For personal using but you can clone that and use for self.
 **IDE** - Neovim with LazyVim  
 **Video player** - MPV  
 **File Manager (TUI)** - superfile  
-**fetch** - fastfetch  
+**Fetch** - fastfetch  
 **WM** - Hyprland  
 **Shell** - Noctalia Shell  
 **Hyprland plugins** - Scroll overview  
