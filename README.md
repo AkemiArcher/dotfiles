@@ -7,6 +7,9 @@ For personal using but you can clone that and use for self.
 
 **Terminal** - kitty  
 **Terminal shell** - fish  
+**Browser** - Firefox (flatpak)  
+**Screenshot tool** - LumineCapture  
+**Zoomer tool** - Boomer  
 **IDE** - Neovim with LazyVim  
 **Video player** - MPV  
 **File Manager (TUI)** - superfile  
