@@ -1,3 +1,18 @@
+local gaming_apps = "^(steam_app.*|gamescope)$"
+local gaming_workspace = "9"
+local obs_workspace = "10"
+
+hl.window_rule({ match = { class = gaming_apps }, workspace = gaming_workspace })
+
+hl.window_rule({
+	match = { class = "com.obsproject.Studio" },
+	center = true,
+	float = true,
+	content = "OBS",
+	workspace = obs_workspace,
+	size = { "max(monitor_w, monitor_h)*0.60", "min(monitor_w, monitor_h)*0.70" },
+})
+
 hl.window_rule({
 	-- Fix some dragging issues with XWayland
 	name = "fix-xwayland-drags",
@@ -50,10 +65,11 @@ hl.window_rule({
 	float = true,
 	size = { "monitor_w*0.70", "monitor_h*0.70" },
 })
+
 hl.window_rule({
 	match = {
 		class = "^(org\\.kde\\.dolphin)$",
-		title = "negative:^(Moving.*|Create New.*|Extract.*|Compress.*|Copying.*|Progress.*|Configure.*|Properties.*|Choose\\sApplication.*)$",
+		title = "negative:^(Dolphin.*|Перемещение.*|Создать.*|Создание.*|Распаковка.*|Извлечение.*|Сжатие.*|Упаковка.*|Копирование.*|Выполнение.*|Ход выполнения.*|Настройка.*|Свойства.*|Выбор\\sпрограммы.*)$",
 	},
 	float = true,
 	size = { "max(monitor_w, monitor_h)*0.70", "min(monitor_w, monitor_h)*0.70" },
@@ -61,11 +77,9 @@ hl.window_rule({
 
 hl.window_rule({
 	match = {
-		class = "io.github.ebonjaeger.bluejay",
+		class = "^(org.kde.kdeconnect.daemon|org.kde.keditfiletype)$",
 	},
 	float = true,
-	center = true,
-	size = { 1600, 900 },
 })
 
 hl.window_rule({
